@@ -4,7 +4,7 @@ Install the package:
 npm install @cosmograph/cosmos
 ```
 
-Get the data, [configure](#cosmos-configuration) the graph and run the simulation:
+Get the data, [configure](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-configuration) the graph and run the simulation:
 ```javascript
 import { Graph } from '@cosmograph/cosmos'
 import { nodes, links } from './data'
