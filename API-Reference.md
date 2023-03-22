@@ -1,6 +1,6 @@
 <a name="set_config" href="#set_config">#</a> graph.<b>setConfig</b>(<i>config</i>)
 
-Set [Cosmos configuration](#cosmos_configuration). The changes will be applied in real time.
+Set [Cosmos configuration](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-configuration#cosmos-configuration-properties). The changes will be applied in real time.
 
 <a name="set_data" href="#set_data">#</a> graph.<b>setData</b>(<i>nodes</i>, <i>links</i>, [<i>runSimulation</i>])
 
