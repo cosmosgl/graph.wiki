@@ -1,5 +1,4 @@
-**🌌 Cosmos**
-***
+# **🌌 Cosmos**
 
 * [Home](https://github.com/cosmograph-org/cosmos/wiki)
 * [Introduction](https://github.com/cosmograph-org/cosmos#-cosmos)
