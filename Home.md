@@ -2,7 +2,7 @@
 
 - [Introduction](https://github.com/cosmograph-org/cosmos#-cosmos)
 - [Quick Start](https://github.com/cosmograph-org/cosmos/wiki/Quick-Start)
-- Examples
+- [Examples](https://github.com/cosmograph-org/cosmos/wiki/Examples)
 - Cosmos configuration
 - API Reference
 - [Discussions and Q&A](https://github.com/cosmograph-org/cosmos/discussions)
