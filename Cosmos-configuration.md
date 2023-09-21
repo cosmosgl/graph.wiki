@@ -7,13 +7,20 @@
 | nodeGreyoutOpacity | Greyed out node opacity value when the selection is active | `0.1`
 | nodeSize | Node size accessor function or value in pixels | `4`
 | nodeSizeScale | Scale factor for the node size | `1`
-| renderHighlightedNodeRing | Turns the node highlight on hover on / off | `true`
-| highlightedNodeRingColor | Highlighted node ring color | `undefined`
+| renderHighlightedNodeRing | Turns the node highlight on hover on / off (Will be removed from version 2.0. Use property `renderHoveredNodeRing` instead) | `true`
+| renderHoveredNodeRing | Turns ring rendering around a node on hover on / off | `true`
+| highlightedNodeRingColor | Highlighted node ring color (Will be removed from version 2.0. Use property `hoveredNodeRingColor` or `focusedNodeRingColor` instead) | `undefined`
+| hoveredNodeRingColor | Hovered node ring color hex value | `white`
+| focusedNodeRingColor | Focused node ring color hex value | `white`
 | renderLinks | Turns link rendering on / off | `true`
 | linkColor | Link color accessor function or hex value | `#666666`
 | linkGreyoutOpacity | Greyed out link opacity value when the selection is active | `0.1`
 | linkWidth | Link width accessor function or value in pixels | `1`
 | linkWidthScale | Scale factor for the link width | `1`
+| curvedLinks | If set to true, links are rendered as curved lines. Otherwise as straight lines | `false`
+| curvedLinkSegments | Number of segments in a curved line | `19`
+| curvedLinkWeight | Weight affects the shape of the curve | `0.8`
+| curvedLinkControlPointDistance | Defines the position of the control point of the curve on the normal from the centre of the line. If set to 1 then the control point is at a distance equal to the length of the line | `0.5`
 | linkArrows | Turns link arrow rendering on / off | `true`
 | linkArrowsSizeScale | Scale factor for the link arrows size | `1`
 | linkVisibilityDistanceRange | The range defines the minimum and maximum link visibility distance in pixels. <br /><br />The link will be fully opaque when its length is less than the first number in the array, and will have `linkVisibilityMinTransparency` transparency when its length is greater than the second number in the array. <br /><br />This distance is defined in screen space coordinates and will change as you zoom in and out (e.g. links become longer when you zoom in, and shorter when you zoom out). | `[50, 150]`
@@ -30,6 +37,8 @@
 | showFPSMonitor | Show WebGL performance monitor | `false`
 | pixelRatio | Canvas pixel ratio | `2`
 | scaleNodesOnZoom | Scale the nodes when zooming in or out | `true`
+| initialZoomLevel | Initial zoom level. Can be set once during graph initialization | `1`
+| disableZoom | Disables zooming in and out | `false`
 | randomSeed | Providing a `randomSeed` value allows you to control the randomness of the layout across different simulation runs. It is useful when you want the graph to always look the same on same datasets. <br /><br /> This property will be applied only on component initialization and it can't be changed using the `setConfig` method. | `undefined`
 
 
