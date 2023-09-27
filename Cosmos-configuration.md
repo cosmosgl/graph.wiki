@@ -1,6 +1,7 @@
 ### Cosmos configuration properties
 | Property | Description | Default |
 |---|---|---|
+| disableSimulation | Do not run the simulation, just render the graph. Cosmos uses the `x` and `y` values of the nodes’ data to determine their position in the graph. If `x` and `y` values are not specified, the position of the nodes will be assigned randomly. This property will be applied only on component initialization and it can't be changed using the `setConfig` method | `false`
 | backgroundColor | Canvas background color | `#222222`
 | spaceSize | Simulation space size (max 8192) | `4096`
 | nodeColor | Node color accessor function or hex value | `#b3b3b3`
