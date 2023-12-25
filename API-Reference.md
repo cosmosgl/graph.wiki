@@ -81,6 +81,10 @@ Track multiple node positions by their _indices_ on each Cosmos tick. Use the [*
 
 If node positions are tracked, get a `Map` object with node coordinates. The keys of the `Map` are the _ids_ of the nodes being tracked and the values are their X and Y coordinates in the `[number, number]` format. Works in pairs with the [**trackNodePositionsByIds**](#track_node_positions_by_ids) or [**trackNodePositionsByIndices**](#track_node_positions_by_indices) method.
 
+<a name="get_sampled_node_positions_map" href="#get_sampled_node_positions_map">#</a> graph.<b>getSampledNodePositionsMap</b>()
+
+For the nodes that are currently visible on the screen, get a sample of node ids with their coordinates. The keys of the `Map` are the _ids_ of the nodes being tracked and the values are their X and Y coordinates in the `[number, number]` format. The resulting number of nodes will depend on the `nodeSamplingDistance` [configuration property](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-configuration#cosmos-configuration-properties), and the sampled nodes will be evenly distributed.
+
 <a name="set_focused_node_by_id" href="#set_focused_node_by_id">#</a> graph.<b>setFocusedNodeById</b>(<i>id</i>)
 
 Focus on a node using its _id_. A ring will be highlighted around the node that is in focus. The default color of the ring is white, but it can be changed using the <i>focusedNodeRingColor</i> configuration. 
