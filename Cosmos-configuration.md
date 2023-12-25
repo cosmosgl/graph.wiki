@@ -44,6 +44,7 @@
 | fitViewDelay | Delay in milliseconds before fitting the view. Useful if you want the layout to stabilize a bit before fitting | `250`
 | fitViewByNodesInRect | When `fitViewOnInit` is set to `true`, fits the view to show the nodes within a rectangle defined by its two corner coordinates `[[left, bottom], [right, top]]` in the scene space | `undefined`
 | randomSeed | Providing a `randomSeed` value allows you to control the randomness of the layout across different simulation runs. It is useful when you want the graph to always look the same on same datasets. <br /><br /> This property will be applied only on component initialization and it can't be changed using the `setConfig` method. | `undefined`
+| nodeSamplingDistance | Node sampling distance in pixels between neighboring nodes when calling the [`getSampledNodePositionsMap`](https://github.com/cosmograph-org/cosmos/wiki/API-Reference#get_sampled_node_positions_map) method. This parameter determines how many nodes will be included in the sample | `150`
 
 
 ### Simulation configuration
