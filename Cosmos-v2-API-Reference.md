@@ -296,7 +296,7 @@ This method retrieves the current positions of points that are being tracked. Th
 
 This method provides a sampling of point positions from the currently visible points on the screen. It returns a `Map` containing a sample of point indices and their corresponding X and Y coordinates for the points that are currently visible on the screen.
 
-The number of sampled points is determined by the `pointSamplingDistance` [configuration property](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-configuration#cosmos-configuration-properties). This property controls the density of the sampled points:
+The number of sampled points is determined by the `pointSamplingDistance` [configuration property](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-v2-configuration#cosmos-configuration-properties). This property controls the density of the sampled points:
 * A higher value for `pointSamplingDistance` results in fewer sampled points.
 * A lower value results in more sampled points.
 
