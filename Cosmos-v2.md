@@ -12,7 +12,7 @@ Install the package:
 npm install @cosmograph/cosmos
 ```
 
-Get the data, [configure](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-configuration) the graph and run the simulation:
+Get the data, [configure](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-v2-configuration) the graph and run the simulation:
 ```javascript
 import { Graph } from '@cosmograph/cosmos'
 import { pointPositions, links } from './data'
