@@ -1,190 +1,174 @@
 <a name="set_config" href="#set_config">#</a> graph.<b>setConfig</b>(<i>config</i>)
 
-Set [Cosmos configuration](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-configuration#cosmos-configuration-properties). The changes will be applied in real time.
+This method sets the [Cosmos configuration](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-configuration#cosmos-configuration-properties). The changes are applied in real-time.
+
+* **`config`** (Object): The configuration object adhering to Cosmos configuration properties.
 
 <a name="set_point_positions" href="#set_point_positions">#</a> graph.<b>setPointPositions</b>(<i>pointPositions</i>)
 
-The `setPointPositions` method is used to set the positions of the points in a Cosmos graph. This method takes a single argument, `pointPositions`, which is an array of numbers representing the x and y coordinates of each point in the graph. The format of the array is as follows:
+This method sets the positions of points in a Cosmos graph using the provided coordinates array.
 
-`[x1, y1, x2, y2, ..., xn, yn]`
+* **`pointPositions`** (Array): An array of numbers representing the x and y coordinates of points in the format `[x1, y1, x2, y2, ..., xN, yN]`. Each pair represents the coordinates of a single point.
 
-Here, `n` represents the index of the point. For instance, if you have three points in your graph, the `pointPositions` array would look like this:
-
-`[x1, y1, x2, y2, x3, y3]`
-
-Each pair of numbers in the array represents the x and y coordinates of a single point. For example, `[1, 2, 3, 4, 5, 6]` would set the first point to (1, 2), the second point to (3, 4), and the third point to (5, 6).
-
-Here's an example of how you might use this method in your code:
-
+**Example:**
 ```javascript
-// Assuming 'graph' is an instance of a Cosmos graph
-
-// Set the positions of the points
 graph.setPointPositions([1, 2, 3, 4, 5, 6]);
-
-// Render the graph
 graph.render();
 ```
 
 <a name="set_point_colors" href="#set_point_colors">#</a> graph.<b>setPointColors</b>(<i>pointColors</i>)
 
-The `setPointColors` method sets the colors for the points in a Cosmos graph. The `pointColors` parameter is an array representing the colors of points in the format `[r1, g1, b1, a1, r2, g2, b2, a2, ..., rn, gn, bn, an]`, where each color is represented in RGBA format. Here's a breakdown of the format:
+This method sets the colors for points in a Cosmos graph.
 
-* `r`: Red value (0-1)
-* `g`: Green value (0-1)
-* `b`: Blue value (0-1)
-* `a`: Alpha value (0-1, where 0 is fully transparent and 1 is fully opaque)
+* **`pointColors`** (Array): An array representing the colors of points in the format `[r1, g1, b1, a1, r2, g2, b2, a2, ..., rN, gN, bN, aN]`, where each color is represented in RGBA format:
+    - **`r`**: Red value (0.0-1.0)
+    - **`g`**: Green value (0.0-1.0)
+    - **`b`**: Blue value (0.0-1.0)
+    - **`a`**: Alpha value (0.0-1.0, where 0 is fully transparent and 1 is fully opaque)
 
 Each group of four values (`r`, `g`, `b`, `a`) represents the color of a single point in the graph. The order of the colors in the array corresponds to the order of the points in the graph's data.
 
-Suppose you have a Cosmos graph with three points, and you want to set the first point to red, the second point to green, and the third point to blue. Here's how you can use the `setPointColors` method to achieve this:
+**Example:**
 
 ```javascript
-// Assuming 'graph' is an instance of a Cosmos graph
-
-// Define the point colors in RGBA format
-const pointColors = [
-  1, 0, 0, 1, // Red
-  0, 1, 0, 1, // Green
-  0, 0, 1, 1  // Blue
-];
-
-// Set the point colors
-graph.setPointColors(pointColors);
-
-// Render the graph
+graph.setPointColors([
+  1, 0, 0, 1, // Red color for the first point
+  0, 1, 0, 1, // Green color for the second point
+  0, 0, 1, 1  // Blue color for the third point
+]);
 graph.render();
 ```
 
-This will set the colors of the points in the graph to the specified values. Note that the number of colors in the `pointColors` array should match the number of points in the graph's data. If there are more colors than points, the extra colors will be ignored. If there are fewer colors than points, the remaining points will use the default color.
 
 <a name="set_point_sizes" href="#set_point_sizes">#</a> graph.<b>setPointSizes</b>(<i>pointSizes</i>)
 
-The `setPointSizes` method sets the sizes for the graph points. The `pointSizes` parameter is an array representing the sizes of points in the format `[size1, size2, ..., sizen]`, where `n` is the index of the point. Each size value corresponds to the size of the point at the same index in the graph's data.
+This method sets the sizes for the graph points.
 
-Suppose you have a graph with three data points, and you want to set the size of the first point to 10, the second point to 20, and the third point to 30. Here's how you can use the `setPointSizes` method to achieve this:
+* **`pointSizes`** (Array): An array representing the sizes of points in the format `[size1, size2, ..., sizeN]`, where each `size` value corresponds to the size of the point at the same index in the graph's data.
 
+Each size value in the array specifies the size of a point using the same order as the points in the graph data. 
+
+**Example:**
 ```javascript
-// Assuming 'graph' is an instance of the graph class
-
-// Set the point sizes on the graph
 graph.setPointSizes([10, 20, 30]);
-
-// Render the graph
 graph.render();
 ```
+
+This example sets the size of the first point to 10, the second point to 20, and the third point to 30.
 
 <a name="set_links" href="#set_links">#</a> graph.<b>setLinks</b>(<i>links</i>)
 
-The `setLinks` sets the links for the graph. The `links` parameter is an array representing the connections between points in the format `[source1, target1, source2, target2, ..., sourcen, targetn]`, where `source` and `target` are the indices of the points being linked. Each pair of elements in the array represents a single link.
+This method sets the links (connections) between points in a Cosmos graph.
 
-Suppose you have a graph with 4 points, and you want to create links between point 0 and point 1, point 1 and point 2, and point 2 and point 3. Here's how you can use the `setLinks` method to achieve this:
+* **`links`** (Array): An array representing the connections between points in the format `[source1, target1, source2, target2, ..., sourceN, targetN]`, where `source` and `target` are the indices of the points being linked. Each pair of elements in the array represents a single link.
 
+Each pair of elements in the array represents a single link between two points specified by their indices.
+
+**Example:**
 ```javascript
-// Assuming 'graph' is an instance of a Cosmos graph
-
-// Define the links between points
-const links = [0, 1, 1, 2, 2, 3];
-
-// Set the links for the graph
-graph.setLinks(links);
-
-// Alternatively, you can also use a nested array format for better readability
-const linksNested = [[0, 1], [1, 2], [2, 3]];
-graph.setLinks(linksNested.flat()); // Use the flat() method to convert the nested array into a flat array
+graph.setLinks([
+  0, 1, // Link between point 0 and point 1
+  1, 2, // Link between point 1 and point 2
+  2, 3  // Link between point 2 and point 3
+]);
+graph.render();
 ```
 
-The resulting graph will have 3 links in total.
+The resulting graph will have a total of 3 links: one between points 0 and 1, another between points 1 and 2, and a third between points 2 and 3.
 
 <a name="set_link_colors" href="#set_link_colors">#</a> graph.<b>setLinkColors</b>(<i>linkColors</i>)
 
-The `setLinkColors` method sets the colors for the graph links. The `linkColors` parameter is an array representing the colors of links in the format `[r1, g1, b1, a1, r2, g2, b2, a2, ..., rn, gn, bn, an]`, where each color is in RGBA format. Here's a breakdown of the format:
+This method sets the colors for the graph links.
 
-* `r`: Red value (0-1)
-* `g`: Green value (0-1)
-* `b`: Blue value (0-1)
-* `a`: Alpha value (0-1, where 0 is fully transparent and 1 is fully opaque)
+* **`linkColors`** (Array): An array representing the colors of links in the format `[r1, g1, b1, a1, r2, g2, b2, a2, ..., rN, gN, bN, aN]`, where each color is in RGBA format. Each set of four values (`r`, `g`, `b`, `a`) represents the color of a single link. Here’s a breakdown:
 
-The array should contain a multiple of 4 elements, where each set of 4 elements represents the RGBA color for a single link. The order of the colors in the array corresponds to the order of the links in the graph.
+    * **`r`**: Red value (0.0-1.0)
+    * **`g`**: Green value (0.0-1.0)
+    * **`b`**: Blue value (0.0-1.0)
+    * **`a`**: Alpha (opacity) value (0.0-1.0), where 0 is fully transparent and 1 is fully opaque.
 
-Suppose you have a graph with three links, and you want to set the first link to red, the second link to green, and the third link to blue. Here's how you can use the `setLinkColors` method:
+The array should contain a multiple of 4 elements, where each set of four elements represents the RGBA color for a single link. The order of the colors in the array corresponds to the order of the links in the graph.
 
+**Example:**
 ```javascript
-// Assuming 'graph' is an instance of a Cosmos graph
-
-// Set the link colors
-const linkColors = [
-  1, 0, 0, 1, // Red
-  0, 1, 0, 1, // Green
-  0, 0, 1, 1, // Blue
-];
-graph.setLinkColors(linkColors);
+graph.setLinkColors([
+  1, 0, 0, 1, // Red for the first link
+  0, 1, 0, 1, // Green for the second link
+  0, 0, 1, 1  // Blue for the third link
+]);
+graph.render();
 ```
 
-In this example, the `linkColors` array contains three sets of 4 elements, each representing the RGBA color for a single link. The first set `[255, 0, 0, 1]` sets the first link to red, the second set `[0, 255, 0, 1]` sets the second link to green, and the third set `[0, 0, 255, 1]` sets the third link to blue.
+In this example, the `linkColors` array contains three sets of four elements, each representing the RGBA color for a single link. The first set `[1, 0, 0, 1]` sets the first link to red, the second set `[0, 1, 0, 1]` sets the second link to green, and the third set `[0, 0, 1, 1]` sets the third link to blue.
 
 <a name="set_link_widths" href="#set_link_widths">#</a> graph.<b>setLinkWidths</b>(<i>linkWidths</i>)
 
-The `setLinkWidths` method sets the widths for the graph links. The `linkWidths` parameter is an array representing the widths of links in the format `[width1, width2, ..., widthn]`, where `n` is the index of the link. The order of the widths in the array should correspond to the order of the links in the graph.
+This method sets the widths for the graph links.
 
-Suppose you have a graph with three links, and you want to set the width of the first link to 1, the second link to 2, and the third link to 3. You can achieve this by calling the `setLinkWidths` method as follows:
+* **`linkWidths`** (Array): An array representing the widths of links in the format `[width1, width2, ..., widthN]`, where each `width` value corresponds to the width of the link at the same index in the graph's data. The lengths of the widths array should match the number of links in the graph. Each width is usually a numerical value representing the thickness of the link.
 
+**Example:**
 ```javascript
-// Assuming 'graph' is an instance of a Cosmos graph
-
-// Set link widths
 graph.setLinkWidths([1, 2, 3]);
-
-// Render the graph
 graph.render();
 ```
+
+In this example, the `linkWidths` array contains three numerical values. The first value `1` sets the width of the first link, the second value `2` sets the width of the second link, and the third value `3` sets the width of the third link.
 
 <a name="set_link_arrows" href="#set_link_arrows">#</a> graph.<b>setLinkArrows</b>(<i>linkArrows</i>)
 
-The `setLinkArrows` method sets the arrows for the graph links. **linkArrows** - An array of booleans indicating whether each link should have an arrow. The array should have the same length as the number of links in the graph. The value at each index corresponds to the link with the same index. For example, `[true, false, true]` sets arrows on the first and third links, but not on the second link.
+This method sets the arrows for the graph links.
 
-Suppose we have a graph with three links, and we want to set arrows on the first and third links. Here's how we can use the `setLinkArrows` method:
+* **`linkArrows`** (Array): An array of booleans indicating whether each link should have an arrow.
 
+The array should have the same length as the number of links in the graph.
+
+**Example:**
 ```javascript
-// Assuming 'graph' is an instance of a Cosmos graph
-
-// Set arrows on the first and third links
 graph.setLinkArrows([true, false, true]);
-
-// Render the graph
 graph.render();
 ```
+
+In this example, the `linkArrows` array contains three boolean values. The first value `true` sets an arrow on the first link, the second value `false` leaves the second link without an arrow, and the third value `true` sets an arrow on the third link.
+
 
 <a name="set_link_strengths" href="#set_link_strengths">#</a> graph.<b>setLinkStrength</b>(<i>linkStrength</i>)
 
-The `setLinkStrength` sets the strength for the graph links. The `linkStrength` parameter should be an array representing the strength of each link in the format `[strength1, strength2, ..., strengthn]`, where `n` is the index of the link. The length of the `linkStrength` array should match the number of links in the graph.
+This method sets the strength of the graph links.
 
-Suppose we have a graph with three links, and we want to set the strength of the first link to 0.1, the second link to 0.2, and the third link to 0.3. Here's how we can use the `setLinkStrength` method:
+* **`linkStrength`** (Array): An array representing the strength of each link in the format `[strength1, strength2, ..., strengthN]`, where each `strength` is a numerical value. The strength values typically range from 0.0 to 1.0, with higher values indicating stronger links. The length of the `linkStrength` array should match the number of links in the graph.
 
+**Example:**
 ```javascript
-// Assuming 'graph' is an instance of a Cosmos graph
-
-// Create an array of link strengths
-const linkStrengths = [0.1, 0.2, 0.3];
-
-// Set the link strengths
-graph.setLinkStrength(linkStrengths);
-
-// Render the graph
+graph.setLinkStrength([0.1, 0.2, 0.3]);
 graph.render();
 ```
 
+In this example, the `linkStrength` array contains three numerical values. The first value `0.1` sets the strength of the first link, the second value `0.2` sets the strength of the second link, and the third value `0.3` sets the strength of the third link.
+
+
 <a name="render" href="#render">#</a> graph.<b>render</b>([<i>runSimulation</i>])
 
-The `render` method renders the graph and optionally runs the simulation. **`runSimulation`** (optional, default: `true`) - A boolean flag that determines whether the simulation should run when the graph is rendered. If set to `false`, the graph will be rendered without running the simulation.
+The `render` method renders the graph and, optionally, runs the simulation.
+
+* **`runSimulation`** (Boolean, optional): Default is `true`. If set to `false`, the graph will be rendered without running the simulation.
 
 <a name="zoom_to_point_by_index" href="#zoom_to_point_by_index">#</a> graph.<b>zoomToPointByIndex</b>(<i>index</i>, [<i>duration</i>], [<i>scale</i>], [<i>canZoomOut</i>])
 
-Center the view on the specified point (by its <i>index</i>) and zoom in with a given animation <i>duration</i> and <i>scale</i> value. The default <i>duration</i> is 700 and the default <i>scale</i> is 3. To zoom in closer set a greater scale value. If the <i>scale</i> value is less than the current scale value, the view will be zoomed out. To prevent zooming out from the point, set <i>canZoomOut</i> value to `false`.
+This method centers the view on the specified point (by its <i>index</i>) and zooms in with a given animation <i>duration</i> and <i>scale</i> value.
+
+* **`index`** (Number): The index of the point to zoom into.
+* **`duration`** (Number, optional): The animation duration in milliseconds. Default is 700.
+* **`scale`** (Number, optional): The zoom scale. Default is 3.
+* **`canZoomOut`** (Boolean, optional): If set to `false`, prevents zooming out. Default is `true`.
 
 <a name="set_zoom_level" href="#set_zoom_level">#</a> graph.<b>setZoomLevel</b>(<i>value</i>, [<i>duration</i>])
 
-The `setZoomLevel` method is used to zoom the view in or out to the specified zoom level <i>value</i>. The <i>value</i> parameter should be a number representing the desired zoom level. The optional <i>duration</i> parameter specifies the duration of the animation in milliseconds. If not provided, the default value is 0, which means the zoom level will change instantly without any animation.
+This method sets the zoom level of the graph view.
+
+* **`value`** (Number): The desired zoom level. Higher values result in a closer zoom, while lower values zoom out.
+* **`duration`** (Number, optional): The duration of the zoom animation in milliseconds. If not provided, the default value is `0`, meaning the zoom level will change instantly without any animation.
+
 
 <a name="get_zoom_level" href="#get_zoom_level">#</a> graph.<b>getZoomLevel</b>()
 
@@ -193,7 +177,12 @@ This method retrieves the current zoom level of the graph view.
 
 <a name="fit_view" href="#fit_view">#</a> graph.<b>fitView</b>(<i>duration</i>)
 
-Centers and zooms the view to fit all points in the scene with an optional animation <i>duration</i>. This method is useful when you want to ensure that all points are visible within the current viewport. The default <i>duration</i> is 250 ms.
+This method centers and zooms the view to fit all points within the scene.
+
+* **`duration`** (Number, optional): The duration of the zoom animation in milliseconds. If not provided, the default value is `250` milliseconds. This allows the view to smoothly transition to fit all points. A value of `0` can be used for an instant fit without any animation.
+
+The `fitView` method is particularly useful when you want to ensure that all points in the graph are visible within the currently displayed viewport. By fitting the view to include all points, users can get a complete overview of the entire graph.
+
 
 <a name="fit_view_by_point_indices" href="#fit_view_by_point_indices">#</a> graph.<b>fitViewByPointIndices</b>(<i>indices</i>, [<i>duration</i>], [<i>padding</i>])
 
@@ -217,81 +206,124 @@ Select points within a rectangular area defined by two corner points `[[left, to
 
 The `top` and `bottom` values represent the vertical position in pixels, relative to the top edge of the canvas, with `0` being the topmost position and the height of the canvas being the bottommost position.
 
+
 <a name="select_point_by_index" href="#select_point_by_index">#</a> graph.<b>selectPointByIndex</b>(<i>index</i>, [<i>selectAdjacentPoints</i>])
 
-Select a point by <i>index</i>. If you want the adjacent point to get selected too, provide `true` as the second argument.
+This method selects a point in the graph based on its index.
+
+* **`index`** (Number): The index of the point to be selected.
+* **`selectAdjacentPoints`** (Boolean, optional): If set to `true`, adjacent points to the specified index will also be selected. The default value is `false`.
+
 
 <a name="select_points_by_indices" href="#select_points_by_indices">#</a> graph.<b>selectPointsByIndices</b>(<i>indices</i>)
 
-Select multiple points in the graph by providing an array of their <i>indices</i>.
+This method selects multiple points in the graph based on their indices.
+
+* **`indices`** (Array): An array of numbers representing the indices of the points to be selected.
+
 
 <a name="unselect_points" href="#unselect_points">#</a> graph.<b>unselectPoints</b>()
 
-Unselects all currently selected points in the graph.
+This method unselects all currently selected points in the graph.
+
 
 <a name="get_selected_indices" href="#get_selected_indices">#</a> graph.<b>getSelectedIndices</b>()
 
 This method returns an array of indices corresponding to the currently selected points in the graph.
 
+
 <a name="get_adjacent_indices" href="#get_adjacent_indices">#</a> graph.<b>getAdjacentIndices</b>(<i>index</i>)
 
 This method returns an array of indices that are adjacent to a specific point in the graph, identified by its <i>index</i>.
 
+* **`index`** (Number): The index of the point whose adjacent points are to be retrieved.
+
+
 <a name="set_focused_point_by_index" href="#set_focused_point_by_index">#</a> graph.<b>setFocusedPointByIndex</b>(<i>index</i>)
 
-Set focus on a point in the graph by its <i>index</i>. A visual indicator, such as a ring, will be displayed around the focused point to highlight it. If no index is provided, the focus will be reset, and any existing highlight will be removed.
+This method highlights a specific point in the graph by placing a visual indicator, such as a ring, around it.
+
+* **`index`** (Number, optional): The index of the point to be focused. If not provided, the focus will be reset, and any existing highlight will be removed.
+
 
 <a name="space_to_screen_position" href="#space_to_screen_position">#</a> graph.<b>spaceToScreenPosition</b>(<i>coordinates</i>)
 
-Converts the X and Y point <i>coordinates</i> in the `[number, number]` format from the space coordinate system to the screen coordinate system.
+This method method is used to convert X and Y point coordinates from the space coordinate system (which is typically used for graph data) to the screen coordinate system (which is used for rendering the graph on the display).
+
+* **`coordinates`** (Array): An array of two numbers in the format `[x, y]`, representing the X and Y coordinates in the space coordinate system.
+
 
 <a name="screen_to_space_position" href="#screen_to_space_position">#</a> graph.<b>screenToSpacePosition</b>(<i>coordinates</i>)
 
-Converts the X and Y point <i>coordinates</i> in the `[number, number]` format from the screen coordinate system to the space coordinate system.
+This` method converts X and Y point coordinates from the screen coordinate system (which is used for rendering the graph on the display) to the space coordinate system (which is typically used for graph data).
+
+* **`coordinates`** (Array): An array of two numbers in the format `[x, y]`, representing the X and Y coordinates in the screen coordinate system.
+
 
 <a name="space_to_screen_radius" href="#space_to_screen_radius">#</a> graph.<b>spaceToScreenRadius</b>(<i>radius</i>)
 
-Converts the point <i>radius</i> value from the space coordinate system to the screen coordinate system.
+This method is used to convert a <i>radius</i> value from the space coordinate system (which is typically used for graph data) to the screen coordinate system (which is used for rendering the graph on the display).
+
+* **`radius`** (Number): The radius value in the space coordinate system that needs to be converted to the screen coordinate system.
+
 
 <a name="get_point_radius_by_index" href="#get_point_radius_by_index">#</a> graph.<b>getPointRadiusByIndex</b>(<i>index</i>)
 
-Get point radius by its <i>index</i>.
+This method retrieves the radius of a point in the graph identified by its <i>index</i>.
+
+* **`index`** (Number): The index of the point for which the radius is to be retrieved.
+
 
 <a name="track_point_positions_by_indices" href="#track_point_positions_by_indices">#</a> graph.<b>trackPointPositionsByIndices</b>(<i>indices</i>)
 
-Track the positions of multiple points, identified by their _indices_, on each Cosmos tick. This method allows you to monitor the coordinates of specific points over time. To retrieve the tracked point positions, use the [**getTrackedPointPositionsMap**](#get_tracked_point_positions_map) method, which returns a `Map` object containing the point coordinates.
+This method allows you to monitor the coordinates of specific points over time. This is particularly useful for observing dynamic changes in the positions of points during the simulation. The positions of the tracked points are updated on each tick of the Cosmos simulation.
+
+* **`indices`** (Array): An array of numbers representing the indices of points to be tracked.
+
+To retrieve the current positions of the tracked points, use the [**getTrackedPointPositionsMap**](#get_tracked_point_positions_map) method, which returns a `Map` object containing the point coordinates.
+
 
 <a name="get_tracked_point_positions_map" href="#get_tracked_point_positions_map">#</a> graph.<b>getTrackedPointPositionsMap</b>()
 
-If point positions are being tracked, this method returns a `Map` object containing the coordinates of the tracked points. The keys of the `Map` are the _indices_ of the points being tracked, and the values are their corresponding X and Y coordinates in the form of a `[number, number]` array.
+This method retrieves the current positions of points that are being tracked. This method is particularly useful for monitoring the changing coordinates of specific points over time during the simulation. Using this method in conjunction with the [**trackPointPositionsByIndices**](#track_point_positions_by_indices) method allows for dynamic tracking and retrieval of point positions.
 
-This method is designed to work in conjunction with the [**trackPointPositionsByIndices**](#track_point_positions_by_indices) method. When using both methods together, you can:
+**Returns:**
 
-1. First, call `trackPointPositionsByIndices` to specify which points to track by their indices.
-2. Then, call `getTrackedPointPositionsMap` to retrieve the current coordinates of the tracked points.
+* A `Map` object where the keys are the indices of the tracked points and the values are their corresponding X and Y coordinates in the form of a `[number, number]` array.
 
 
 <a name="get_sampled_point_positions_map" href="#get_sampled_point_positions_map">#</a> graph.<b>getSampledPointPositionsMap</b>()
 
-This method returns a `Map` containing a sample of point indices and their corresponding X and Y coordinates for the points that are currently visible on the screen. The keys of the `Map` represent the _indices_ of the tracked points, while the values are arrays of two numbers (`[number, number]`) representing the X and Y coordinates of the points.
+This method provides a sampling of point positions from the currently visible points on the screen. It returns a `Map` containing a sample of point indices and their corresponding X and Y coordinates for the points that are currently visible on the screen.
 
-The number of sampled points depends on the `pointSamplingDistance` [configuration property](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-configuration#cosmos-configuration-properties). A higher value for `pointSamplingDistance` results in fewer sampled points, while a lower value leads to more sampled points. The sampled points are evenly distributed across the visible area.
+The number of sampled points is determined by the `pointSamplingDistance` [configuration property](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-configuration#cosmos-configuration-properties). This property controls the density of the sampled points:
+* A higher value for `pointSamplingDistance` results in fewer sampled points.
+* A lower value results in more sampled points.
+
+The sample aims to distribute points evenly across the visible area.
+
 
 <a name="start" href="#start">#</a> graph.<b>start</b>([<i>alpha</i>])
 
-Starts the simulation with an optional <i>alpha</i> parameter, which controls the initial energy of the simulation. The <i>alpha</i> value should be a number between 0 and 1, with a default value of 1 if not provided. A higher <i>alpha</i> value will result in more initial energy for the simulation.
+Starts the simulation with an optional <i>alpha</i> parameter, which controls the initial energy of the simulation.
+
+* **`alpha`** (Number, optional): A number between `0` and `1` representing the initial energy of the simulation. The default value is `1` if not provided. A higher `alpha` value results in more initial energy for the simulation.
+
 
 <a name="pause" href="#pause">#</a> graph.<b>pause</b>()
 
 Pauses the current simulation in the graph.
 
+
 <a name="restart" href="#restart">#</a> graph.<b>restart</b>()
 
 Restarts the current simulation in the graph.
 
+
 <a name="step" href="#step">#</a> graph.<b>step</b>()
 
 Renders a single frame of the simulation and pauses the simulation if it was active.
+
 
 <a name="destroy" href="#destroy">#</a> graph.<b>destroy</b>()
 
@@ -301,13 +333,19 @@ Destroys the current Cosmos instance.
 
 Creates a new Cosmos instance.
 
+
 <a name="flatten" href="#flatten">#</a> graph.<b>flatten</b>(<i>pointPositions</i>)
 
 This method converts an array of tuple positions into a single, flat array containing all coordinates sequentially.
 
+* **`pointPositions`** (Array of Arrays): An array of tuples, where each tuple contains two numbers representing the x and y coordinates of a point in the graph. For example, `[[x1, y1], [x2, y2], ..., [xn, yn]]`.
+
 <a name="pair" href="#pair">#</a> graph.<b>pair</b>(<i>pointPositions</i>)
 
 This method converts a flat array of point positions into an array of tuple pairs, where each tuple represents the x and y coordinates of a point in the graph.
+
+* **`pointPositions`** (Array): A flat array of numbers representing the x and y coordinates of points sequentially. For example, `[x1, y1, x2, y2, ..., xn, yn]`.
+
 
 <a name="get_point_positions" href="#get_point_positions">#</a> graph.<b>getPointPositions</b>()
 
@@ -323,12 +361,7 @@ A boolean property of the graph object that indicates whether the graph simulati
 
 <a name="max_point_size" href="#max_point_size">#</a> graph.<b>maxPointSize</b>
 
-An number property of the graph object that represents the maximum point size the user's hardware can render using the `gl.POINTS` primitive in WebGL. This value varies between different GPUs and is a limitation of the WebGL rendering context.
-
-
-
-
-
+A number property of the graph object that represents the maximum point size the user's hardware can render using the `gl.POINTS` primitive in WebGL. This value varies between different GPUs and is a limitation of the WebGL rendering context.
 
 
 
