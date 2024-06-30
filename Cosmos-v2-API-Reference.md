@@ -1,6 +1,6 @@
 <a name="set_config" href="#set_config">#</a> graph.<b>setConfig</b>(<i>config</i>)
 
-This method sets the [Cosmos configuration](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-configuration#cosmos-configuration-properties). The changes are applied in real-time.
+This method sets the [Cosmos configuration](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-v2-configuration#cosmos-configuration-properties). The changes are applied in real-time.
 
 * **`config`** (Object): The configuration object adhering to Cosmos configuration properties.
 
