@@ -4,15 +4,16 @@
 | disableSimulation | Do not run the simulation, just render the graph. Cosmos uses the `x` and `y` values of the points’ data to determine their position in the graph. If `x` and `y` values are not specified, the position of the points will be assigned randomly. This property will be applied only on component initialization and it can't be changed using the `setConfig` method | `false`
 | backgroundColor | Canvas background color | `#222222`
 | spaceSize | Simulation space size (max 8192) | `4096`
-| defaultPointColor | The default color hex value to use for points when no point colors are provided or if the color value in the array is `undefined` or `null` | `#b3b3b3`
+| defaultPointColor | The default color to use for points when no point colors are provided, or if the color value in the array is `undefined` or `null`. This can be either a hex color string (e.g., '#b3b3b3') or an array of RGBA values in the format `[red, green, blue, alpha]` where each value is a number between 0 and 255 | `#b3b3b3`
 | pointGreyoutOpacity | Greyed out point opacity value when the selection is active | `0.1`
 | defaultPointSize | The default size value to use for points when no point sizes are provided or if the size value in the array is `undefined` or `null` | `4`
 | pointSizeScale | Scale factor for the point size | `1`
+| hoveredPointCursor | Cursor style to use when hovering over a point | `auto`
 | renderHoveredPointRing | Turns ring rendering around a point on hover on / off | `true`
 | hoveredPointRingColor | Hovered point ring color hex value | `white`
 | focusedPointRingColor | Focused point ring color hex value | `white`
 | renderLinks | Turns link rendering on / off | `true`
-| defaultLinkColor | The default color hex value to use for links when no link colors are provided or if the color value in the array is `undefined` or `null` | `#666666`
+| defaultLinkColor | The default color to use for links when no link colors are provided, or if the color value in the array is `undefined` or `null`. This can be either a hex color string (e.g., '#666666') or an array of RGBA values in the format `[red, green, blue, alpha]` where each value is a number between 0 and 255 | `#666666`
 | linkGreyoutOpacity | Greyed out link opacity value when the selection is active | `0.1`
 | defaultLinkWidth | The default width value to use for links when no link widths are provided or if the width value in the array is `undefined` or `null` | `1`
 | linkWidthScale | Scale factor for the link width | `1`
