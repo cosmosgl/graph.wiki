@@ -42,7 +42,7 @@
 | scalePointsOnZoom | Scale the points when zooming in or out | `true`
 | initialZoomLevel | Initial zoom level. Can be set once during graph initialization | `1`
 | disableZoom | Disables zooming in and out | `false`
-| disableDrag | Disables dragging points | `false`
+| enableDrag | Enables or disables dragging of points in the graph | `false`
 | fitViewOnInit | Whether to center and zoom the view to fit all points in the scene on initialization or not | `true`
 | fitViewDelay | Delay in milliseconds before fitting the view when `fitViewOnInit` is enabled. Useful if you want the layout to stabilize a bit before fitting | `250`
 | fitViewPadding | Padding to apply when fitting the view to show all points. This value is added to the calculated bounding box to provide some extra space around the points. This is used when the `fitViewOnInit` option is enabled | `0.1`
