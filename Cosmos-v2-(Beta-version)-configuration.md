@@ -10,8 +10,8 @@
 | pointSizeScale | Scale factor for the point size | `1`
 | hoveredPointCursor | Cursor style to use when hovering over a point | `auto`
 | renderHoveredPointRing | Turns ring rendering around a point on hover on / off | `true`
-| hoveredPointRingColor | Hovered point ring color hex value | `white`
-| focusedPointRingColor | Focused point ring color hex value | `white`
+| hoveredPointRingColor | Hovered point ring color hex value or an array of RGBA values | `white`
+| focusedPointRingColor | Focused point ring color hex value or an array of RGBA values | `white`
 | renderLinks | Turns link rendering on / off | `true`
 | defaultLinkColor | The default color to use for links when no link colors are provided, or if the color value in the array is `undefined` or `null`. This can be either a hex color string (e.g., '#666666') or an array of RGBA values in the format `[red, green, blue, alpha]` where each value is a number between 0 and 255 | `#666666`
 | linkGreyoutOpacity | Greyed out link opacity value when the selection is active | `0.1`
