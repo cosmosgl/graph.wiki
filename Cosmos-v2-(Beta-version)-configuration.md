@@ -44,7 +44,9 @@
 | disableZoom | Disables zooming in and out | `false`
 | disableDrag | Disables dragging points | `false`
 | fitViewOnInit | Whether to center and zoom the view to fit all points in the scene on initialization or not | `true`
-| fitViewDelay | Delay in milliseconds before fitting the view. Useful if you want the layout to stabilize a bit before fitting | `250`
+| fitViewDelay | Delay in milliseconds before fitting the view when `fitViewOnInit` is enabled. Useful if you want the layout to stabilize a bit before fitting | `250`
+| fitViewPadding | Padding to apply when fitting the view to show all points. This value is added to the calculated bounding box to provide some extra space around the points. This is used when the `fitViewOnInit` option is enabled | `0.1`
+| fitViewDuration | Duration in milliseconds for fitting the view to show all points when fitViewOnInit is enabled | `250`
 | fitViewByPointsInRect | When `fitViewOnInit` is set to `true`, fits the view to show the points within a rectangle defined by its two corner coordinates `[[left, bottom], [right, top]]` in the scene space | `undefined`
 | randomSeed | Providing a `randomSeed` value allows you to control the randomness of the layout across different simulation runs. It is useful when you want the graph to always look the same on same datasets. <br /><br /> This property will be applied only on component initialization and it can't be changed using the `setConfig` method. | `undefined`
 | pointSamplingDistance | Point sampling distance in pixels between neighboring points when calling the [`getSampledPointPositionsMap`](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-v2-API-Reference#get_sampled_point_positions_map) method. This parameter determines how many points will be included in the sample | `150`
