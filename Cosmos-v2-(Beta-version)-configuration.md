@@ -58,16 +58,16 @@ It provides several simulation settings to adjust the layout. Each of them can b
 
 | Property | Description  | Recommended range | Default |
 |---|---|---|---|
-| repulsion | Repulsion force coefficient | 0.0 – 2.0 | `0.1` |
-| repulsionTheta | Decreases / increases the detalization of the Many-Body force calculations. <br /><br /> When `useQuadtree` is set to `true`, this property corresponds to the Barnes–Hut approximation criterion. | 0.3 – 2.0 | `1.7` |
+| repulsion | Repulsion force coefficient | 0.0 – 2.0 | `1.0` |
+| repulsionTheta | Decreases / increases the detalization of the Many-Body force calculations. <br /><br /> When `useQuadtree` is set to `true`, this property corresponds to the Barnes–Hut approximation criterion. | 0.3 – 2.0 | `1.15` |
 | repulsionQuadtreeLevels | Barnes–Hut approximation depth. <br /><br />Can only be used when `useQuadtree` is set `true`.  | 5 – 12 | `12` | 
 | linkSpring | Link spring force coefficient | 0.0 – 2.0 | `1.0` |
-| linkDistance | Minimum link distance | 1 – 20 | `2` |
+| linkDistance | Minimum link distance | 1 – 20 | `10` |
 | linkDistRandomVariationRange | Link distance randomness multiplier range | [0.8 – 1.2,<br/> 1.2 – 2.0] | `[1.0, 1.2]` |
-| gravity | Gravity force coefficient | 0.0 – 1.0 | `0.0` |
+| gravity | Gravity force coefficient | 0.0 – 1.0 | `0.25` |
 | center | Centering force coefficient | 0.0 – 1.0 | `0.0` |
 | friction | Friction coefficient| 0.8 – 1.0 | `0.85` |
-| decay | Force simulation decay coefficient. <br /><br />Use smaller values if you want the simulation to "cool down" slower.| 100 – 10 000| `1000` |
+| decay | Force simulation decay coefficient. <br /><br />Use smaller values if you want the simulation to "cool down" slower.| 100 – 10 000| `5000` |
 | repulsionFromMouse | Repulsion from the mouse pointer force coefficient. The repulsion force is activated by pressing the right mouse button. | 0.0 – 5.0 | `2.0`
 | simulation.onStart | Callback function that will be called when the simulation starts | | `undefined`
 | simulation.onTick | Callback function that will be called on every simulation tick. <br /><br />The value of the first argument `alpha` will decrease over time as the simulation "cools down". If there's a point under the mouse pointer, its index will be passed as the second argument and position as the third argument: <code>(alpha: number, hoveredIndex: number &vert; undefined, pointPosition: [number, number] &vert; undefined) => void`</code> | | `undefined`
