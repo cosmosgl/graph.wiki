@@ -200,6 +200,12 @@ The `fitViewByPointPositions` method centers and zooms the view to fit the point
 * **`duration`** (Number, optional): The duration of the animation in milliseconds. Default is 250 ms.
 * **`padding`** (Number, optional): The padding around the viewport in percentage. This value should be between 0 and 1. Default is 0.1 (10% padding).
 
+<a name="get_points_in_range" href="#get_points_in_range">#</a> graph.<b>getPointsInRange</b>(<i>selection</i>)
+
+Get points as a Float32Array within a rectangular area defined by two corner points `[[left, top], [right, bottom]]`. The `left` and `right` values represent the horizontal position in pixels, relative to the left edge of the canvas, with `0` being the leftmost position and the width of the canvas being the rightmost position.
+
+The `top` and `bottom` values represent the vertical position in pixels, relative to the top edge of the canvas, with `0` being the topmost position and the height of the canvas being the bottommost position.
+
 <a name="select_points_in_range" href="#select_points_in_range">#</a> graph.<b>selectPointsInRange</b>(<i>selection</i>)
 
 Select points within a rectangular area defined by two corner points `[[left, top], [right, bottom]]`. The `left` and `right` values represent the horizontal position in pixels, relative to the left edge of the canvas, with `0` being the leftmost position and the width of the canvas being the rightmost position.
@@ -241,7 +247,7 @@ This method returns an array of indices that are adjacent to a specific point in
 
 <a name="set_focused_point_by_index" href="#set_focused_point_by_index">#</a> graph.<b>setFocusedPointByIndex</b>(<i>index</i>)
 
-This method highlights a specific point in the graph by placing a visual indicator, such as a ring, around it.
+This method highlights a specific point in the graph by placing a visual indicator, such as a ring, around it. If `focusedPointIndex` is specified [in the config](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-v2-configuration), this method will have no effect.
 
 * **`index`** (Number, optional): The index of the point to be focused. If not provided, the focus will be reset, and any existing highlight will be removed.
 
