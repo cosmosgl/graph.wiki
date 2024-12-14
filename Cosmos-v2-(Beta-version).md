@@ -17,29 +17,22 @@ Get the data, [configure](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-v
 import { Graph } from '@cosmograph/cosmos'
 import { pointPositions, links } from './data'
 
-const canvas = document.querySelector('canvas')
+const div = document.querySelector('div')
 const config = {
-  simulation: {
-    repulsion: 0.5,
-  },
+  simulationRepulsion: 0.5,
   renderLinks: true,
-  events: {
-    onClick: pointIndex => { console.log('Clicked point index: ', pointIndex) },
-  },
+  onClick: pointIndex => { console.log('Clicked point index: ', pointIndex) },
   /* ... */
 }
 
-const graph = new Graph(canvas, config)
+const graph = new Graph(div, config)
 
 graph.setPointPositions(pointPositions)
 graph.setLinks(links)
 graph.render()
 ```
 
-Where `pointPositions` - an array of `[x1, y1, x2, y2, x3, y3]` and `links` an array of `[sourceIndex1, targetIndex1, sourceIndex2, targetIndex2, sourceIndex3, targetIndex3]`.
-
-> **Note**
-> If your canvas element has no width and height styles (either CSS or inline) Cosmos will automatically set them to 100%.
+Where `pointPositions` - a Float32Array of `[x1, y1, x2, y2, x3, y3]` and `links` a Float32Array of `[sourceIndex1, targetIndex1, sourceIndex2, targetIndex2, sourceIndex3, targetIndex3]`.
 
 ### Examples
 - [Basic Set-Up](https://stackblitz.com/edit/how-to-use-cosmos?file=src%2Fmain.ts)
