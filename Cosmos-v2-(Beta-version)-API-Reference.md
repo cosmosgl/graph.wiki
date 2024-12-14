@@ -8,11 +8,11 @@ This method sets the [Cosmos configuration](https://github.com/cosmograph-org/co
 
 This method sets the positions of points in a Cosmos graph using the provided coordinates array.
 
-* **`pointPositions`** (Array): An array of numbers representing the x and y coordinates of points in the format `[x1, y1, x2, y2, ..., xN, yN]`. Each pair represents the coordinates of a single point.
+* **`pointPositions`** (Float32Array): A Float32Array representing the x and y coordinates of points in the format `[x1, y1, x2, y2, ..., xN, yN]`. Each pair represents the coordinates of a single point.
 
 **Example:**
 ```javascript
-graph.setPointPositions([1, 2, 3, 4, 5, 6]);
+graph.setPointPositions(new Float32Array([1, 2, 3, 4, 5, 6]));
 graph.render();
 ```
 
@@ -20,7 +20,7 @@ graph.render();
 
 This method sets the colors for points in a Cosmos graph.
 
-* **`pointColors`** (Array): An array representing the colors of points in the format `[r1, g1, b1, a1, r2, g2, b2, a2, ..., rN, gN, bN, aN]`, where each color is represented in RGBA format:
+* **`pointColors`** (Float32Array): A Float32Array representing the colors of points in the format `[r1, g1, b1, a1, r2, g2, b2, a2, ..., rN, gN, bN, aN]`, where each color is represented in RGBA format:
     - **`r`**: Red value (0.0-1.0)
     - **`g`**: Green value (0.0-1.0)
     - **`b`**: Blue value (0.0-1.0)
@@ -31,11 +31,11 @@ Each group of four values (`r`, `g`, `b`, `a`) represents the color of a single 
 **Example:**
 
 ```javascript
-graph.setPointColors([
+graph.setPointColors(new Float32Array([
   1, 0, 0, 1, // Red color for the first point
   0, 1, 0, 1, // Green color for the second point
   0, 0, 1, 1  // Blue color for the third point
-]);
+]));
 graph.render();
 ```
 
@@ -44,13 +44,13 @@ graph.render();
 
 This method sets the sizes for the graph points.
 
-* **`pointSizes`** (Array): An array representing the sizes of points in the format `[size1, size2, ..., sizeN]`, where each `size` value corresponds to the size of the point at the same index in the graph's data.
+* **`pointSizes`** (Float32Array): A Float32Array representing the sizes of points in the format `[size1, size2, ..., sizeN]`, where each `size` value corresponds to the size of the point at the same index in the graph's data.
 
 Each size value in the array specifies the size of a point using the same order as the points in the graph data. 
 
 **Example:**
 ```javascript
-graph.setPointSizes([10, 20, 30]);
+graph.setPointSizes(new Float32Array([10, 20, 30]));
 graph.render();
 ```
 
@@ -60,17 +60,17 @@ This example sets the size of the first point to 10, the second point to 20, and
 
 This method sets the links (connections) between points in a Cosmos graph.
 
-* **`links`** (Array): An array representing the connections between points in the format `[source1, target1, source2, target2, ..., sourceN, targetN]`, where `source` and `target` are the indices of the points being linked. Each pair of elements in the array represents a single link.
+* **`links`** (Float32Array): A Float32Array representing the connections between points in the format `[source1, target1, source2, target2, ..., sourceN, targetN]`, where `source` and `target` are the indices of the points being linked. Each pair of elements in the array represents a single link.
 
 Each pair of elements in the array represents a single link between two points specified by their indices.
 
 **Example:**
 ```javascript
-graph.setLinks([
+graph.setLinks(new Float32Array([
   0, 1, // Link between point 0 and point 1
   1, 2, // Link between point 1 and point 2
   2, 3  // Link between point 2 and point 3
-]);
+]));
 graph.render();
 ```
 
@@ -80,7 +80,7 @@ The resulting graph will have a total of 3 links: one between points 0 and 1, an
 
 This method sets the colors for the graph links.
 
-* **`linkColors`** (Array): An array representing the colors of links in the format `[r1, g1, b1, a1, r2, g2, b2, a2, ..., rN, gN, bN, aN]`, where each color is in RGBA format. Each set of four values (`r`, `g`, `b`, `a`) represents the color of a single link. Here’s a breakdown:
+* **`linkColors`** (Float32Array): A Float32Array representing the colors of links in the format `[r1, g1, b1, a1, r2, g2, b2, a2, ..., rN, gN, bN, aN]`, where each color is in RGBA format. Each set of four values (`r`, `g`, `b`, `a`) represents the color of a single link. Here’s a breakdown:
 
     * **`r`**: Red value (0.0-1.0)
     * **`g`**: Green value (0.0-1.0)
@@ -91,11 +91,11 @@ The array should contain a multiple of 4 elements, where each set of four elemen
 
 **Example:**
 ```javascript
-graph.setLinkColors([
+graph.setLinkColors(new Float32Array([
   1, 0, 0, 1, // Red for the first link
   0, 1, 0, 1, // Green for the second link
   0, 0, 1, 1  // Blue for the third link
-]);
+]));
 graph.render();
 ```
 
@@ -105,11 +105,11 @@ In this example, the `linkColors` array contains three sets of four elements, ea
 
 This method sets the widths for the graph links.
 
-* **`linkWidths`** (Array): An array representing the widths of links in the format `[width1, width2, ..., widthN]`, where each `width` value corresponds to the width of the link at the same index in the graph's data. The lengths of the widths array should match the number of links in the graph. Each width is usually a numerical value representing the thickness of the link.
+* **`linkWidths`** (Float32Array): A Float32Array representing the widths of links in the format `[width1, width2, ..., widthN]`, where each `width` value corresponds to the width of the link at the same index in the graph's data. The lengths of the widths array should match the number of links in the graph. Each width is usually a numerical value representing the thickness of the link.
 
 **Example:**
 ```javascript
-graph.setLinkWidths([1, 2, 3]);
+graph.setLinkWidths(new Float32Array([1, 2, 3]));
 graph.render();
 ```
 
@@ -136,22 +136,56 @@ In this example, the `linkArrows` array contains three boolean values. The first
 
 This method sets the strength of the graph links.
 
-* **`linkStrength`** (Array): An array representing the strength of each link in the format `[strength1, strength2, ..., strengthN]`, where each `strength` is a numerical value. The strength values typically range from 0.0 to 1.0, with higher values indicating stronger links. The length of the `linkStrength` array should match the number of links in the graph.
+* **`linkStrength`** (Float32Array): A Float32Array representing the strength of each link in the format `[strength1, strength2, ..., strengthN]`, where each `strength` is a numerical value. The strength values typically range from 0.0 to 1.0, with higher values indicating stronger links. The length of the `linkStrength` array should match the number of links in the graph.
 
 **Example:**
 ```javascript
-graph.setLinkStrength([0.1, 0.2, 0.3]);
+graph.setLinkStrength(new Float32Array([0.1, 0.2, 0.3]));
 graph.render();
 ```
 
 In this example, the `linkStrength` array contains three numerical values. The first value `0.1` sets the strength of the first link, the second value `0.2` sets the strength of the second link, and the third value `0.3` sets the strength of the third link.
 
+<a name="set_point_clusters" href="#set_point_clusters">#</a> graph.<b>setPointClusters</b>(<i>pointClusters</i>)
 
-<a name="render" href="#render">#</a> graph.<b>render</b>([<i>runSimulation</i>])
+This method sets the point clusters for the graph.
 
-The `render` method renders the graph and, optionally, runs the simulation.
+* **`pointClusters`** (Array of `(number | undefined)`): An array where each index corresponds to a point, and the value is the cluster index. `undefined` indicates that a point does not belong to any cluster and will not be affected by cluster forces.
+* **Example:**
+  ```javascript
+  graph.setPointClusters([0, 1, 0, 2, undefined, 1]);
+  ```
+  This example maps points to clusters: point 0 and 2 to cluster 0, point 1 to cluster 1, point 3 to cluster 2, and point 4 is unclustered.
+* **Note:** Clusters without specified positions via `setClusterPositions` will be positioned at their centermass by default.
 
-* **`runSimulation`** (Boolean, optional): Default is `true`. If set to `false`, the graph will be rendered without running the simulation.
+<a name="set_cluster_positions" href="#set_cluster_positions">#</a> graph.<b>setClusterPositions</b>(<i>clusterPositions</i>)
+
+This method sets the positions of the point clusters for the graph.
+
+* **`clusterPositions`** (Array of `(number | undefined)`): An array where every two elements represent the x and y coordinates for a cluster position. `undefined` means the cluster's position is not defined and will use centermass positioning instead.
+* **Example:**
+  ```javascript
+  graph.setClusterPositions([10, 20, 30, 40, undefined, undefined]);
+  ```
+  This example places the first cluster at (10, 20) and the second at (30, 40); the third cluster will be positioned at its centermass automatically.
+
+<a name="set_point_cluster_strength" href="#set_point_cluster_strength">#</a> graph.<b>setPointClusterStrength</b>(<i>clusterStrength</i>)
+
+This method sets the force strength coefficients for clustering points in the graph.
+
+* **`clusterStrength`** (Float32Array): A Float32Array of force strength coefficients for each point in the format `[coeff1, coeff2, ..., coeffn]`, where `n` is the index of the point.
+* **Example:**
+  ```javascript
+  graph.setPointClusterStrength(new Float32Array([1, 0.4, 0.3]));
+  ```
+  This example sets the force coefficient for point 0 to 1, point 1 to 0.4, and point 2 to 0.3.
+
+
+<a name="render" href="#render">#</a> graph.<b>render</b>([<i>simulationAlpha</i>])
+
+The `render` method renders the graph and, optionally, controls the initial energy of the simulation.
+
+* **`runSimulation`** (number, optional): The higher the value, the more initial energy the simulation will get. Zero value stops the simulation.
 
 <a name="zoom_to_point_by_index" href="#zoom_to_point_by_index">#</a> graph.<b>zoomToPointByIndex</b>(<i>index</i>, [<i>duration</i>], [<i>scale</i>], [<i>canZoomOut</i>])
 
@@ -175,11 +209,12 @@ This method sets the zoom level of the graph view.
 This method retrieves the current zoom level of the graph view.
 
 
-<a name="fit_view" href="#fit_view">#</a> graph.<b>fitView</b>(<i>duration</i>)
+<a name="fit_view" href="#fit_view">#</a> graph.<b>fitView</b>([<i>duration</i>], [<i>padding</i>])
 
 This method centers and zooms the view to fit all points within the scene.
 
 * **`duration`** (Number, optional): The duration of the zoom animation in milliseconds. If not provided, the default value is `250` milliseconds. This allows the view to smoothly transition to fit all points. A value of `0` can be used for an instant fit without any animation.
+* **`padding`** (Number, optional): The padding around the viewport in percentage. This value should be between 0 and 1. Default is 0.1 (10% padding).
 
 The `fitView` method is particularly useful when you want to ensure that all points in the graph are visible within the currently displayed viewport. By fitting the view to include all points, users can get a complete overview of the entire graph.
 
@@ -356,6 +391,10 @@ This method converts a flat array of point positions into an array of tuple pair
 <a name="get_point_positions" href="#get_point_positions">#</a> graph.<b>getPointPositions</b>()
 
 This method retrieves the current X and Y coordinates of all points in the graph as an array of numbers. The returned array is in the same order as the point positions were added to the graph.
+
+<a name="get_cluster_positions" href="#get_cluster_positions">#</a> graph.<b>getClusterPositions</b>()
+
+This method returns an array of cluster positions, where each pair of elements represents the x and y coordinates of a cluster.
 
 <a name="progress" href="#progress">#</a> graph.<b>progress</b>
 
