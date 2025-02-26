@@ -1,9 +1,7 @@
 # **🌌 Cosmos**
 
 * [Home](https://github.com/cosmograph-org/cosmos/wiki)
-* [Introduction](https://github.com/cosmograph-org/cosmos/wiki#-cosmos)
-* [Quick Start](https://github.com/cosmograph-org/cosmos/wiki#quick-start)
-* [Examples](https://github.com/cosmograph-org/cosmos/wiki#examples)
-* [Configuration](https://github.com/cosmograph-org/cosmos/wiki/Cosmos-configuration)
-* [API Reference](https://github.com/cosmograph-org/cosmos/wiki/API-Reference)
+* [Introduction](https://cosmograph-org.github.io/cosmos/?path=/docs/welcome-to-cosmos--docs)
+* [Configuration](https://cosmograph-org.github.io/cosmos/?path=/docs/configuration--docs)
+* [API Reference](https://cosmograph-org.github.io/cosmos/?path=/docs/api-reference--docs)
 * [Discussions and Q&A](https://github.com/cosmograph-org/cosmos/discussions)
