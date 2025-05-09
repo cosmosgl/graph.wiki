@@ -1,4 +1,4 @@
-# **🌌 cosmos.gl **
+# 🌌 cosmos.gl
 
 * [Home](https://github.com/cosmosgl/graph/wiki)
 * [Introduction](https://cosmosgl.github.io/graph/?path=/docs/welcome-to-cosmos--docs)
