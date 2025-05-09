@@ -1,11 +1,11 @@
 
 **Welcome to the cosmos.gl documentation!**  
 
-## Latest Version (v2.x)
+## Latest Version (2.x)
 
 You can find the docs for the latest version at https://cosmosgl.github.io/graph.
 
-## ⚠️ Legacy Version (v1.x)
+## ⚠️ Legacy Version (1.x)
 
 - [Quick Start](https://github.com/cosmosgl/graph/wiki/Legacy-v1.x-Quick-Start)
 - [Configuration](https://github.com/cosmosgl/graph/wiki/Legacy-v1.x-Cosmos-configuration)
